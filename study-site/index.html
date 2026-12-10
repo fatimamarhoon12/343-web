@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Cloud Operations — Study Hub</title>
+  <meta name="description" content="Interactive study guide for the 11 AWS Cloud Operations (SysOps) modules, explained in English and Arabic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff9900'/%3E%3Cpath d='M21.5 23H13a6 6 0 1 1 5.75-7.7h1.5a3.85 3.85 0 1 1 0 7.7Z' fill='none' stroke='%231a1205' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      try {
+        var t = localStorage.getItem('aco-theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var l = localStorage.getItem('aco-lang');
+        document.documentElement.setAttribute('data-lang', l === 'ar' ? 'ar' : 'en');
+      } catch (e) { document.documentElement.setAttribute('data-lang', 'en'); }
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Chapter navigation">
+      <div class="brand-row">
+        <a href="#/" class="brand">
+          <span class="brand-logo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+          <span class="brand-text">
+            <strong>AWS Cloud Ops</strong>
+            <small>Study Hub · مركز المذاكرة</small>
+          </span>
+        </a>
+        <button class="side-close" id="sideClose" aria-label="Close menu" title="Close menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg></button>
+      </div>
+
+      <div class="side-progress">
+        <div class="side-progress-top">
+          <span data-i18n="progress">Overall progress</span>
+          <strong id="overallPct">0%</strong>
+        </div>
+        <div class="bar"><div class="bar-fill" id="overallBar"></div></div>
+        <small id="overallText">0 of 11 chapters completed</small>
+      </div>
+
+      <nav class="side-nav" id="sideNav"></nav>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ MAIN ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" title="Show / hide menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+        <div class="search">
+          <span class="search-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input type="search" id="searchInput" placeholder="Search topics, terms, services…  (press / )" autocomplete="off" aria-label="Search">
+          <div class="search-results" id="searchResults" role="listbox"></div>
+        </div>
+        <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch language" title="Switch language">ع</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+
+      <footer class="footer" data-i18n="footer">
+        Built from the AWS Academy Cloud Operations course slides (Modules 1–11) · Progress is saved in this browser.
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Helpers must load first, then chapter data, then the app -->
+  <script src="js/helpers.js"></script>
+  <script src="js/data/ch01.js"></script>
+  <script src="js/data/ch02.js"></script>
+  <script src="js/data/ch03.js"></script>
+  <script src="js/data/ch04.js"></script>
+  <script src="js/data/ch05.js"></script>
+  <script src="js/data/ch06.js"></script>
+  <script src="js/data/ch07.js"></script>
+  <script src="js/data/ch08.js"></script>
+  <script src="js/data/ch09.js"></script>
+  <script src="js/data/ch10.js"></script>
+  <script src="js/data/ch11.js"></script>
+  <script src="js/data/fig01.js"></script>
+  <script src="js/data/fig02.js"></script>
+  <script src="js/data/fig03.js"></script>
+  <script src="js/data/fig04.js"></script>
+  <script src="js/data/fig05.js"></script>
+  <script src="js/data/fig06.js"></script>
+  <script src="js/data/fig07.js"></script>
+  <script src="js/data/fig08.js"></script>
+  <script src="js/data/fig09.js"></script>
+  <script src="js/data/fig10.js"></script>
+  <script src="js/data/fig11.js"></script>
+  <script src="js/data/connections.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

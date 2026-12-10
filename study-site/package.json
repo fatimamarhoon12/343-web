@@ -1,0 +1,16 @@
+{
+  "name": "aws-cloud-ops-study-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive study site for the AWS Academy Cloud Operations course (11 modules).",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed --project=desktop",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
