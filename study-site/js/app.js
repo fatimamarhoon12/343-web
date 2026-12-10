@@ -186,7 +186,7 @@
     if (!ths.length) return '';
     return '<div class="lesson-links"><h4>' + ic('link') + t('Connected to other chapters', 'مرتبط بفصول ثانية') + '</h4>' + ths.map(function (th) {
       var others = th.stops.filter(function (st) { return !(st.ch === ch.id && st.sec === secId); });
-      return '<div class="ll-thread"><a class="ll-title" href="#/connections/' + th.id + '">' + th.icon + ' ' + esc(t(th.title, th.titleAr)) + ' →</a>' +
+      return '<div class="ll-thread"><a class="ll-title" href="#/connections/' + th.id + '"><span class="ll-num" style="--tc:' + th.color + '">' + pad(CONN.indexOf(th) + 1) + '</span>' + esc(t(th.title, th.titleAr)) + ' →</a>' +
         '<div class="ll-stops">' + others.map(function (st) {
           return '<a class="ll-stop" href="#/ch/' + st.ch + '/learn/' + st.sec + '">' + chBadge(st.ch) + '<span>' + esc(secTitle(st.ch, st.sec)) + '</span></a>';
         }).join('') + '</div></div>';
@@ -212,11 +212,11 @@
       CH.map(function (c) { return '<button class="choice" data-f="' + c.id + '" style="--c:' + c.color + '">' + c.id + '</button>'; }).join('') +
       '</div><button class="btn ghost sm" id="cnExpand">' + t('Expand all', 'فتح الكل') + '</button></div>';
 
-    html += '<div class="cn-list">' + CONN.map(function (th) {
+    html += '<div class="cn-list">' + CONN.map(function (th, i) {
       var chs = [];
       th.stops.forEach(function (st) { if (chs.indexOf(st.ch) < 0) chs.push(st.ch); });
       return '<article class="cn-card" id="cn-' + th.id + '" data-chs="' + chs.join(',') + '" style="--tc:' + th.color + '">' +
-        '<button type="button" class="cn-head" aria-expanded="false"><span class="cn-icon">' + th.icon + '</span>' +
+        '<button type="button" class="cn-head" aria-expanded="false"><span class="cn-icon">' + pad(i + 1) + '</span>' +
         '<span class="cn-titles"><strong>' + esc(th.title) + '</strong>' + arLine(th.titleAr, 'ar-title cn-ar') +
         '<span class="cn-chips">' + chs.map(chBadge).join('<span class="cn-arrow">→</span>') + '</span></span><span class="sec-chev">' + ic('chevron') + '</span></button>' +
         '<div class="cn-body"><div class="cn-inner"><p class="cn-idea">' + th.idea + '</p>' + H.ar(th.ideaAr) +

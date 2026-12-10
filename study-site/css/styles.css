@@ -857,3 +857,19 @@ tr:last-child td { border-bottom: 0; }
   .sec-inner { visibility: visible !important; }
   .hero, .ch-hero { color: #000; background: none; border: 1px solid #ccc; }
 }
+
+/* Connect the Dots: numbered threads (01–15) instead of emoji */
+.cn-icon { font: 650 15px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--tc); }
+.ll-title { display: inline-flex; align-items: center; gap: 8px; }
+.ll-num {
+  flex: none; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 6px; display: grid; place-items: center;
+  font: 650 11.5px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--tc); background: color-mix(in srgb, var(--tc) 12%, transparent);
+}
+
+/* Connect the Dots: numbered threads (01–15) instead of emoji */
+.cn-icon { font: 650 15px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--tc); }
+.ll-title { display: inline-flex; align-items: center; gap: 8px; }
+.ll-num {
+  flex: none; min-width: 24px; height: 20px; padding: 0 5px; border-radius: 6px; display: grid; place-items: center;
+  font: 650 11.5px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--tc); background: color-mix(in srgb, var(--tc) 12%, transparent);
+}
