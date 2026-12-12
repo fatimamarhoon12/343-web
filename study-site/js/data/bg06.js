@@ -1,0 +1,66 @@
+/* Beginner layer — Module 6: Computing (Database Services) */
+BEGINNER[6] = {
+  story: '<p>Almost every app needs to <b>remember</b> things: customers, orders, products. That is the job of a <b>database</b>. You could install a database on an EC2 server yourself — but then <b>you</b> must do backups, updates, and fix it at 3 AM when it breaks.</p><p>This chapter shows AWS <b>managed</b> databases, where AWS does that hard work. First you learn the two big families (<b>SQL</b> tables vs <b>NoSQL</b>), then how to pick one. Then the main services: <b>RDS</b> (classic SQL databases), <b>Aurora</b> (AWS’s faster SQL database) and <b>DynamoDB</b> (NoSQL). Finally, <b>DMS</b> moves an existing database into AWS — just as Mom & Pop Café moves its database to RDS.</p>',
+  storyAr: 'تقريباً كل تطبيق يحتاج <b>يتذكر</b> أشياء: الزباين والطلبات والمنتجات. هذا شغل <b>قاعدة البيانات</b>. تقدر تنزّل قاعدة بيانات على سيرفر EC2 بنفسك — بس ساعتها <b>إنت</b> لازم تسوي النسخ الاحتياطي والتحديثات وتصلّحها الساعة 3 الفجر إذا خربت.<br>هذا الفصل يورينا قواعد البيانات <b>المُدارة</b> في AWS، اللي AWS يسوي فيها هالشغل الصعب. أول شي نتعلم العائلتين الكبار (جداول <b>SQL</b> مقابل <b>NoSQL</b>)، وبعدين كيف نختار. بعدها الخدمات الأساسية: <b>RDS</b> (قواعد SQL التقليدية)، <b>Aurora</b> (قاعدة SQL الأسرع من AWS)، و<b>DynamoDB</b> (NoSQL). وفي الأخير <b>DMS</b> ينقل قاعدة بيانات موجودة إلى AWS — مثل ما Mom & Pop Café تنقل قاعدتها إلى RDS.',
+  words: [
+    ['Database', 'An organized place to store and quickly find data.', 'مكان منظم نخزن فيه البيانات ونلقاها بسرعة.'],
+    ['SQL / relational', 'Data in tables with fixed columns, linked to each other; queried with the SQL language.', 'بيانات في جداول بأعمدة ثابتة ومرتبطة ببعض؛ نسأل عنها بلغة SQL.'],
+    ['NoSQL', 'Flexible data (key-value, documents, graphs) without a fixed table shape; scales out easily.', 'بيانات مرنة (key-value أو documents أو graphs) بدون شكل جدول ثابت؛ تتوسع بسهولة.'],
+    ['Managed service', 'AWS does the setup, patching, backups and hardware for you.', 'AWS يسوي الإعداد والتحديثات والنسخ الاحتياطي والأجهزة بدالك.'],
+    ['Backup / snapshot', 'A saved copy of the database you can restore later.', 'نسخة محفوظة من قاعدة البيانات تقدر ترجعها بعدين.'],
+    ['Replication', 'Copying data automatically from one database to another.', 'نسخ البيانات تلقائياً من قاعدة لقاعدة ثانية.'],
+    ['Failover', 'Automatically switching to a standby copy when the main one fails.', 'التحويل التلقائي للنسخة الاحتياطية لما الأساسية تخرب.'],
+    ['Migration', 'Moving a database from one place or engine to another.', 'نقل قاعدة بيانات من مكان أو نوع لمكان أو نوع ثاني.']
+  ],
+  lessons: {
+    options: {
+      en: 'There are two big kinds of database. <b>SQL (relational)</b> stores data in <b>tables with rows and columns</b>, like Excel sheets that are linked together; the shape (schema) is fixed, and you usually grow it by buying a <b>bigger server</b> (vertical). <b>NoSQL (non-relational)</b> stores flexible items, e.g. key-value or JSON documents; each item can have different fields, and it grows by adding <b>more servers</b> (horizontal). In AWS: SQL → RDS, Aurora, Redshift. NoSQL → DynamoDB, Neptune (graph), ElastiCache (in-memory).',
+      like: 'SQL is a printed form where every person must fill the same boxes; NoSQL is a folder where each person can put whatever pages they need.',
+      keep: 'SQL = tables, fixed schema, scale up. NoSQL = flexible, dynamic schema, scale out.',
+      ar: 'فيه نوعين كبار من قواعد البيانات. <b>SQL (علائقية)</b> تخزّن البيانات في <b>جداول بصفوف وأعمدة</b>، مثل ملفات Excel مربوطة ببعض؛ الشكل (schema) ثابت، وعادة تكبّرها بـ<b>سيرفر أكبر</b> (عمودي). و<b>NoSQL (غير علائقية)</b> تخزّن عناصر مرنة، مثل key-value أو ملفات JSON؛ كل عنصر ممكن يكون فيه حقول مختلفة، وتكبر بإضافة <b>سيرفرات أكثر</b> (أفقي). في AWS: SQL ← RDS و Aurora و Redshift. NoSQL ← DynamoDB و Neptune و ElastiCache.<br><b>تخيّلها كذا:</b> SQL مثل استمارة مطبوعة لازم كل شخص يعبّي نفس الخانات، و NoSQL مثل ملف كل شخص يحط فيه الأوراق اللي يحتاجها.',
+      keepAr: 'SQL = جداول و schema ثابت و scale up. NoSQL = مرن و scale out.'
+    },
+    choosing: {
+      en: 'There is no single “best” database — pick the one that fits the job. Normal business apps with orders and customers (shop, ERP, CRM) → <b>RDS or Aurora</b>. Huge analytics and reports over terabytes → <b>Redshift</b> (data warehouse). Super-fast answers in under a millisecond (leaderboards, sessions, caching) → <b>ElastiCache</b>. Data that is all about connections (friends, recommendations, fraud) → <b>Neptune</b>. Massive internet-scale apps needing fast key lookups → <b>DynamoDB</b>.',
+      like: 'choosing a vehicle: a car for daily trips (RDS), a truck for heavy loads (Redshift), a motorbike for speed (ElastiCache), a bus for many passengers (DynamoDB).',
+      keep: 'Transactions → RDS/Aurora · Analytics → Redshift · In-memory cache → ElastiCache · Graph → Neptune · Key-value at any scale → DynamoDB.',
+      ar: 'ما فيه قاعدة بيانات «الأفضل» لكل شي — اختار اللي تناسب الشغلة. تطبيقات الشغل العادية فيها طلبات وزباين (متجر، ERP، CRM) ← <b>RDS أو Aurora</b>. تحليلات وتقارير ضخمة على تيرابايتات ← <b>Redshift</b> (مستودع بيانات). إجابات سريعة جداً أقل من ملي ثانية (لوحات الترتيب، الجلسات، الكاش) ← <b>ElastiCache</b>. بيانات كلها علاقات (أصدقاء، توصيات، كشف احتيال) ← <b>Neptune</b>. تطبيقات ضخمة على مستوى الإنترنت تحتاج بحث سريع بالمفتاح ← <b>DynamoDB</b>.<br><b>تخيّلها كذا:</b> اختيار مركبة: سيارة للمشاوير اليومية (RDS)، شاحنة للحمولات الثقيلة (Redshift)، دراجة نارية للسرعة (ElastiCache)، باص للركاب الكثير (DynamoDB).',
+      keepAr: 'معاملات ← RDS/Aurora · تحليلات ← Redshift · كاش ← ElastiCache · علاقات ← Neptune · key-value ضخم ← DynamoDB.'
+    },
+    rds: {
+      en: '<b>Amazon RDS</b> gives you a normal SQL database (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server or Aurora) <b>without managing the server</b>: AWS installs it, patches it and backs it up. You choose the <b>instance class</b> (CPU and memory) and the <b>storage</b> type. <b>Automatic backups</b> run every day in a backup window and keep transaction logs, so you can restore to a point in time within the retention period. <b>Manual snapshots</b> are taken when you want and are kept until you delete them.',
+      like: 'a furnished, serviced apartment: you just live in it; cleaning and repairs are done for you.',
+      keep: 'RDS = managed relational DB, 6 engines. Automated backups (daily + logs, retention period) vs manual snapshots (on demand).',
+      ar: '<b>Amazon RDS</b> يعطيك قاعدة بيانات SQL عادية (MySQL أو PostgreSQL أو MariaDB أو Oracle أو SQL Server أو Aurora) <b>بدون ما تدير السيرفر</b>: AWS ينزّلها ويحدّثها ويسوي لها نسخ احتياطي. إنت تختار الـ <b>Instance class</b> (المعالج والذاكرة) ونوع <b>التخزين</b>. الـ <b>Automatic backups</b> تشتغل كل يوم في وقت محدد وتحفظ سجلات العمليات، فتقدر ترجع لأي لحظة داخل فترة الحفظ. والـ <b>Manual snapshots</b> تسويها وقت ما تبي وتظل لين تمسحها.<br><b>تخيّلها كذا:</b> شقة مفروشة مع خدمة: إنت بس تسكن، والتنظيف والتصليح يسوونه لك.',
+      keepAr: 'RDS = قاعدة SQL مُدارة بـ 6 أنواع. نسخ تلقائي يومي مقابل snapshots يدوية.'
+    },
+    'rds-ha': {
+      en: 'Two different features that beginners often mix up. <b>Multi-AZ</b> is for <b>safety</b>: RDS keeps an exact standby copy in <b>another AZ</b>, updated <b>synchronously</b> (at the same moment). You cannot use the standby — it just waits; if the main database fails, RDS <b>switches to it automatically</b>. <b>Read replicas</b> are for <b>speed</b>: extra copies, updated <b>asynchronously</b> (a little later), that answer <b>read-only</b> queries so the main database has less work.',
+      like: 'Multi-AZ = a substitute goalkeeper sitting on the bench, ready to jump in. Read replicas = extra cashiers who can only answer price questions, so the main cashier is less busy.',
+      keep: 'Multi-AZ = availability, synchronous, standby serves no traffic. Read replica = read performance, asynchronous, serves reads.',
+      ar: 'ميزتين مختلفتين المبتدئين كثير يخلطون بينهم. <b>Multi-AZ</b> للـ<b>أمان</b>: RDS يحتفظ بنسخة احتياطية مطابقة في <b>AZ ثانية</b>، تتحدث <b>Synchronous</b> (في نفس اللحظة). ما تقدر تستخدم النسخة الاحتياطية — هي بس تنتظر؛ وإذا القاعدة الأساسية خربت RDS <b>يحوّل لها تلقائياً</b>. و<b>Read replicas</b> للـ<b>سرعة</b>: نسخ زيادة تتحدث <b>Asynchronous</b> (بعد شوي)، تجاوب على طلبات <b>القراءة بس</b> عشان القاعدة الأساسية يخف عليها الشغل.<br><b>تخيّلها كذا:</b> Multi-AZ = حارس مرمى احتياطي قاعد على الدكة جاهز ينزل. Read replicas = كاشيرات زيادة يجاوبون بس على أسئلة الأسعار عشان الكاشير الأساسي يخف عليه.',
+      keepAr: 'Multi-AZ = توافرية و synchronous وما يستقبل طلبات. Read replica = سرعة قراءة و asynchronous.'
+    },
+    aurora: {
+      en: '<b>Amazon Aurora</b> is AWS’s own relational database that <b>speaks MySQL or PostgreSQL</b>, so existing apps work with it, but it is faster and more available. Its secret is the storage: one shared <b>cluster volume</b> that automatically keeps copies of your data in <b>3 Availability Zones</b>. There is one <b>primary</b> instance (reads and writes) and several <b>Aurora Replicas</b> (reads) that can take over if the primary fails.',
+      like: 'a notebook that is automatically photocopied into three safes in three different buildings every time you write in it.',
+      keep: 'Aurora = MySQL/PostgreSQL-compatible, managed, data copied across 3 AZs, 1 primary + replicas.',
+      ar: '<b>Amazon Aurora</b> قاعدة بيانات علائقية من AWS <b>تتكلم MySQL أو PostgreSQL</b>، فالتطبيقات الموجودة تشتغل معاها، بس هي أسرع وتوافرها أعلى. سرّها في التخزين: <b>Cluster volume</b> واحد مشترك يحفظ نسخ من بياناتك تلقائياً في <b>3 Availability Zones</b>. فيه <b>Primary</b> واحد (قراءة وكتابة) وكم <b>Aurora Replica</b> (قراءة) يقدرون ياخذون مكانه إذا خرب.<br><b>تخيّلها كذا:</b> دفتر كل ما تكتب فيه، ينتسخ تلقائياً في ثلاث خزنات في ثلاث مباني مختلفة.',
+      keepAr: 'Aurora = متوافقة مع MySQL و PostgreSQL، مُدارة، والبيانات منسوخة في 3 AZs.'
+    },
+    dynamodb: {
+      en: '<b>DynamoDB</b> is AWS’s fully managed <b>NoSQL</b> database: very fast at any size, with no servers to manage. Data lives in <b>tables</b>; a table holds <b>items</b> (like rows); an item has <b>attributes</b> (like fields), and items don’t all need the same attributes. Every item is found by its <b>partition key</b> (e.g. UserID), optionally with a <b>sort key</b> (e.g. OrderDate) to order items with the same partition key. <b>Global tables</b> copy a table to several Regions for worldwide apps.',
+      like: 'a giant coat-check: you hand over your number (the key) and instantly get your coat (the item), no matter how many coats are stored.',
+      keep: 'Table → items → attributes. Partition key (required) + sort key (optional). Global tables = multi-Region copies.',
+      ar: '<b>DynamoDB</b> قاعدة بيانات <b>NoSQL</b> مُدارة بالكامل من AWS: سريعة جداً مهما كبر الحجم، وما فيها سيرفرات تديرها. البيانات تكون في <b>Tables</b>؛ الجدول فيه <b>Items</b> (مثل الصفوف)؛ والـ item فيه <b>Attributes</b> (مثل الحقول)، ومو لازم كل الـ items يكون فيها نفس الحقول. كل item نلقاه بالـ <b>Partition key</b> (مثل UserID)، ومعاه اختيارياً <b>Sort key</b> (مثل OrderDate) يرتّب الـ items اللي لها نفس الـ partition key. و<b>Global tables</b> تنسخ الجدول لأكثر من Region للتطبيقات العالمية.<br><b>تخيّلها كذا:</b> غرفة حفظ المعاطف الضخمة: تعطيهم رقمك (المفتاح) وفوراً تاخذ معطفك (الـ item)، مهما كان عدد المعاطف.',
+      keepAr: 'Table ← Items ← Attributes. Partition key (إجباري) + Sort key (اختياري).'
+    },
+    dms: {
+      en: 'Moving an existing database to AWS is called <b>migration</b>. <b>AWS DMS</b> (Database Migration Service) copies the <b>data</b> from a source database to a target database while the source <b>keeps working</b>, so there is very little downtime. A <b>replication instance</b> runs the copy task between a <b>source endpoint</b> and a <b>target endpoint</b>. If the source and target are <b>different engines</b> (e.g. Oracle → Aurora), first use <b>AWS SCT</b> (Schema Conversion Tool) to convert the <b>structure</b> (tables, views, procedures), then DMS moves the data.',
+      like: 'moving house: SCT redesigns your old furniture so it fits the new house’s rooms; DMS is the moving truck that carries everything over while you keep living in the old house until moving day.',
+      keep: 'SCT = convert the schema (for different engines). DMS = move the data with minimal downtime. Same engine = homogeneous; different = heterogeneous.',
+      ar: 'نقل قاعدة بيانات موجودة إلى AWS اسمه <b>Migration</b>. <b>AWS DMS</b> ينسخ <b>البيانات</b> من القاعدة المصدر للقاعدة الهدف والمصدر <b>لسه شغّال</b>، فالتوقف يكون قليل جداً. فيه <b>Replication instance</b> يشغّل مهمة النسخ بين <b>Source endpoint</b> و <b>Target endpoint</b>. وإذا المصدر والهدف <b>نوعين مختلفين</b> (مثل Oracle ← Aurora)، أول شي تستخدم <b>AWS SCT</b> عشان يحوّل <b>الهيكل</b> (الجداول والـ views والـ procedures)، وبعدين DMS ينقل البيانات.<br><b>تخيّلها كذا:</b> تنقل بيت: SCT يعيد تصميم أثاثك القديم عشان يركب في غرف البيت الجديد، و DMS هو شاحنة النقل اللي تشيل كل شي وإنت لسه ساكن في البيت القديم لين يوم الانتقال.',
+      keepAr: 'SCT = تحويل الـ schema (لما النوع مختلف). DMS = نقل البيانات بأقل توقف.'
+    }
+  }
+};

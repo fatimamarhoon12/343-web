@@ -3,6 +3,8 @@
    They return HTML strings so chapter content stays short and readable.
    ========================================================= */
 window.CHAPTERS = [];
+/* Beginner layer (js/data/bg*.js): BEGINNER[chapterId] = { story, storyAr, words, lessons: { lessonId: {...} } } */
+window.BEGINNER = {};
 
 var H = (function () {
   function esc(s) {

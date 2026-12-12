@@ -483,6 +483,23 @@ mark { background: color-mix(in srgb, var(--accent) 35%, transparent); color: in
 .warn { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 18%, transparent); }
 .warn .box-title { color: var(--bad); }
 
+/* beginner layer: "In simple words" box + "Start here" card */
+.simple { background: var(--info-soft); border-color: color-mix(in srgb, var(--info) 22%, transparent); border-left: 4px solid var(--info); font-size: var(--fs-base); }
+.simple .box-title { color: var(--info); font-size: 13px; }
+.simple p { margin: 0 0 8px; }
+.simple .b-like, .simple .b-keep { padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--info) 25%, transparent); }
+.simple .ar { background: var(--card); margin: 10px 0 0; }
+.start-here { border-left: 4px solid var(--ch, var(--info)); }
+.start-here h4 { display: flex; align-items: center; gap: 7px; font-size: var(--fs-md); margin: 20px 0 10px; }
+.start-here h4 .ic { width: 17px; height: 17px; color: var(--muted); }
+.bwords { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 0; }
+.bwords > div { border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; background: var(--bg-soft); }
+.bwords dt { font-weight: 650; margin-bottom: 2px; }
+.bwords dd { margin: 0; font-size: var(--fs-sm); color: var(--text-soft); line-height: 1.55; }
+/* English runs inside beginner Arabic text: always left-to-right, even when they hold only numbers and symbols (e.g. "/16 = 65,536") */
+[data-lang="ar"] :is(.view, .sidebar) [dir="ltr"] { unicode-bidi: isolate; direction: ltr; }
+.bwords .term-ar { display: block; direction: rtl; text-align: right; font-family: var(--font-ar); font-size: 14px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+
 pre {
   position: relative; margin: 12px 0; padding: 14px 16px; overflow-x: auto;
   background: #0d1117; color: #e6edf3; border: 1px solid #1f2630; border-radius: var(--r);

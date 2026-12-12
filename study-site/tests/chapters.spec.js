@@ -19,6 +19,18 @@ test.describe('Chapters', () => {
     });
   }
 
+  test('every chapter has a beginner "start here" card and every lesson a simple explanation', async ({ page }) => {
+    await open(page, '#/ch/1/learn');
+    for (let n = 1; n <= 11; n++) {
+      await page.goto(`/#/ch/${n}/learn`);
+      await expect(page.locator('.start-here')).toBeVisible();
+      expect(await page.locator('.start-here .bwords > div').count()).toBeGreaterThanOrEqual(6);
+      const lessons = await page.locator('.sec').count();
+      await expect(page.locator('.sec .box.simple')).toHaveCount(lessons);
+      await expect(page.locator('.sec.open .box.simple .b-like')).toBeVisible();
+    }
+  });
+
   test('a lesson opens and closes like an accordion', async ({ page }) => {
     await open(page, '#/ch/1/learn');
     const second = page.locator('.sec').nth(1);

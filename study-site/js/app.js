@@ -518,7 +518,7 @@
       '<div class="card"><h3>' + ic('target') + t('What you will learn', 'ماذا ستتعلم') + '</h3><ul class="objectives">' +
       ch.objectives.map(function (o) { return '<li>' + o + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card"><h3>' + ic('compass') + t('Chapter overview', 'نظرة عامة على الفصل') + '</h3><p>' + ch.overview + '</p>' + H.ar(ch.overviewAr) + '</div>' +
-      '</div>';
+      '</div>' + beginnerCard(ch);
 
     html += '<div class="toc" id="toc">' + ch.sections.map(function (s, i) {
       return '<a href="#/ch/' + ch.id + '/learn/' + s.id + '" data-sec="' + s.id + '" class="' + (st.read.indexOf(s.id) > -1 ? 'read' : '') + '">' + (i + 1) + '. ' + esc(s.title) + '</a>';
@@ -535,7 +535,7 @@
         '<button class="sec-head" type="button" aria-expanded="' + open + '">' +
         '<span class="sec-num">' + (read ? '✓' : i + 1) + '</span>' +
         '<span class="sec-title">' + esc(s.title) + '</span><span class="sec-chev">' + ic('chevron') + '</span></button>' +
-        '<div class="sec-body"><div class="sec-inner">' + s.body + lessonFigs(ch, s.id) + lessonLinks(ch, s.id) +
+        '<div class="sec-body"><div class="sec-inner">' + beginnerBox(ch, s.id) + s.body + lessonFigs(ch, s.id) + lessonLinks(ch, s.id) +
         '<div class="sec-foot"><button class="btn sm ' + (read ? 'good' : 'ghost') + ' mark-read" type="button">' +
         readLabel(read) + '</button></div></div></div></article>';
     });
@@ -578,6 +578,44 @@
         }, 60);
       }
     }
+  }
+
+  /* ----- Beginner layer (js/data/bg*.js) ----- */
+  // Wrap Latin words inside Arabic text so they keep left-to-right order (same as <span class="en"> in the chapter files).
+  function arText(s) {
+    return String(s || '').split(/(<[^>]+>)/).map(function (part) {
+      return part.charAt(0) === '<' ? part
+        : part.replace(/[A-Za-z0-9(\/][A-Za-z0-9 .,:\/\-+*#=()'_&%$·^−–]*[A-Za-z0-9)%*$]|[A-Za-z]/g, function (m) { return '<span class="en" dir="ltr">' + m + '</span>'; });
+    }).join('');
+  }
+
+  function beginnerCard(ch) {
+    var b = BEGINNER[ch.id];
+    if (!b) return '';
+    return '<div class="card start-here"><h3>' + ic('compass') + t('Start here — the big picture for beginners', 'ابدأ من هنا — الصورة الكاملة للمبتدئين') + '</h3>' +
+      b.story + H.ar(arText(b.storyAr)) +
+      '<h4>' + ic('key') + t('Words to know before you start', 'كلمات لازم تعرفها قبل ما تبدأ') + '</h4>' +
+      '<dl class="bwords">' + b.words.map(function (w) {
+        return '<div><dt>' + w[0] + '</dt><dd>' + w[1] + '<span class="term-ar" dir="rtl" lang="ar">' + arText(w[2]) + '</span></dd></div>';
+      }).join('') + '</dl>' +
+      '<h4>' + ic('route') + t('How to study each lesson', 'كيف تذاكر كل درس') + '</h4>' +
+      H.steps([
+        t('Read the blue <b>“In simple words”</b> box first — it gives you the idea.', 'اقرأ أول شي مربع <b>«ببساطة»</b> الأزرق — يعطيك الفكرة.'),
+        t('Then read the details under it (tables, commands, examples) — they are the exam material from the slides.', 'بعدين اقرأ التفاصيل تحته (الجداول والأوامر والأمثلة) — هذي مادة الامتحان من الشرائح.'),
+        t('Look at the slide pictures in the lesson, then press <b>Mark as read</b>.', 'شوف صور الشرائح داخل الدرس، وبعدين اضغط <b>تم القراءة</b>.'),
+        t('At the end, test yourself in the <b>Practice</b> and <b>Quiz</b> tabs.', 'في النهاية اختبر نفسك في تبويب <b>التمارين</b> و<b>الاختبار</b>.')
+      ]) + '</div>';
+  }
+
+  function beginnerBox(ch, secId) {
+    var b = BEGINNER[ch.id], x = b && b.lessons[secId];
+    if (!x) return '';
+    return '<div class="box simple"><span class="box-title">' + ic('bulb') + t('In simple words', 'ببساطة') + '</span>' +
+      '<p>' + x.en + '</p>' +
+      (x.like ? '<p class="b-like"><b>Think of it like:</b> ' + x.like + '</p>' : '') +
+      (x.keep ? '<p class="b-keep"><b>Remember:</b> ' + x.keep + '</p>' : '') +
+      H.ar(arText(x.ar) + (x.keepAr ? '<br><b>تذكّر:</b> ' + arText(x.keepAr) : '')) +
+      '</div>';
   }
 
   function lessonFigs(ch, secId) {
@@ -1079,7 +1117,8 @@
     CH.forEach(function (ch) {
       INDEX.push({ ch: ch, kind: 'chapter', title: ch.title, text: stripHtml(ch.overview + ' ' + ch.overviewAr + ' ' + ch.titleAr), href: '#/ch/' + ch.id });
       ch.sections.forEach(function (s) {
-        INDEX.push({ ch: ch, kind: 'lesson', title: s.title, text: stripHtml(s.body), href: '#/ch/' + ch.id + '/learn/' + s.id });
+        var bl = BEGINNER[ch.id] && BEGINNER[ch.id].lessons[s.id];
+        INDEX.push({ ch: ch, kind: 'lesson', title: s.title, text: stripHtml(s.body + (bl ? ' ' + bl.en + ' ' + (bl.like || '') + ' ' + bl.ar : '')), href: '#/ch/' + ch.id + '/learn/' + s.id });
       });
       figsFor(ch).forEach(function (f) {
         INDEX.push({ ch: ch, kind: 'diagram', title: f.title, text: stripHtml(f.en + ' ' + f.ar), href: '#/ch/' + ch.id + '/diagrams/' + f.slide });
