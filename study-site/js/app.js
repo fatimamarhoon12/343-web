@@ -663,6 +663,30 @@
     if (link) link.classList.toggle('read', read);
   }
 
+  /* Scroll so the TOP of the next lesson sits just under the sticky top bar + tabs.
+     Wait until the lesson above has finished collapsing — scrolling earlier aims at a
+     position that moves up as it shrinks, so you would land in the middle/end of the next lesson. */
+  function scrollToLessonStart(prev, next) {
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      var bar = $('.topbar'), tabs = $('.tabs');
+      var offset = (bar ? bar.offsetHeight : 0) + (tabs ? tabs.offsetHeight : 0) + 12;
+      var y = next.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+    var body = prev && $('.sec-body', prev);
+    var animated = body && parseFloat(getComputedStyle(body).transitionDuration) > 0;
+    if (!animated) { requestAnimationFrame(go); return; } // reduced motion: layout is already final
+    body.addEventListener('transitionend', function onEnd(e) {
+      if (e.target !== body) return;
+      body.removeEventListener('transitionend', onEnd);
+      go();
+    });
+    setTimeout(go, 1500); // safety net only, if transitionend never fires
+  }
+
   function toggleRead(ch, id) {
     var st = chState(ch.id);
     var i = st.read.indexOf(id);
@@ -678,7 +702,7 @@
       if (sec) sec.classList.remove('open');
       if (next && next.classList.contains('sec')) {
         next.classList.add('open');
-        setTimeout(function () { next.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+        scrollToLessonStart(sec, next);
       } else {
         toast(isDone(ch) ? t('Chapter completed!', 'أكملت الفصل!') : t('All lessons done — try the quiz!', 'خلصت الدروس — جرّب الاختبار!'));
       }

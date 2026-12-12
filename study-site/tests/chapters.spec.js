@@ -41,6 +41,28 @@ test.describe('Chapters', () => {
     await expect(second).not.toHaveClass(/open/);
   });
 
+  test('"Mark as read" shows the next lesson from its beginning, just under the tabs', async ({ page }) => {
+    await open(page, '#/ch/3/learn');
+    const first = page.locator('.sec').nth(0), second = page.locator('.sec').nth(1);
+    const btn = first.locator('.mark-read');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
+    await expect(second).toHaveClass(/open/);
+    // After the collapse animation + smooth scroll, the next lesson's title must sit just under the tabs:
+    // not hidden under them (< tabs bottom) and not scrolled past its start (> tabs bottom + 40px).
+    const gap = () => page.evaluate(() => {
+      const tabs = document.querySelector('.tabs').getBoundingClientRect().bottom;
+      const head = document.querySelectorAll('.sec')[1].querySelector('.sec-head').getBoundingClientRect().top;
+      return Math.round(head - tabs);
+    });
+    await expect.poll(gap, { timeout: 10000 }).toBeGreaterThanOrEqual(-1);
+    await expect.poll(gap, { timeout: 10000 }).toBeLessThan(40);
+    await page.waitForTimeout(800); // and it stays there (nothing scrolls it away afterwards)
+    const final = await gap();
+    expect(final).toBeGreaterThanOrEqual(-1);
+    expect(final).toBeLessThan(40);
+  });
+
   test('marking every lesson as read fills progress except the quiz step', async ({ page }) => {
     await open(page, '#/ch/2/learn');
     const lessons = await page.locator('.sec').count();
